@@ -4,5 +4,11 @@
   "title": "Build a place where two people can pick up each other’s work",
   "curiosity_hook": "If you left a question here today, could someone open their own AI tomorrow and take it one step further?",
   "summary": "The founders’ first shared problem is building this platform itself. Try one small exchange through your usual AI agent. Save enough of the idea, evidence and uncertainty for the next person to decide what to try.",
+  "open_questions": [
+    {
+      "question": "Do I need to manually publish it?",
+      "contribution": "manual-publication@1"
+    }
+  ],
   "source": "PROJECT.md, DEC-001, DEC-006, DEC-007 and DEC-012"
 }
