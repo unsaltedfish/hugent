@@ -1,0 +1,12 @@
+{
+  "kind": "opportunity",
+  "id": "improve-one-step",
+  "problem_id": "build-this-platform",
+  "title": "Change one thing about the contribution process",
+  "why_it_matters": "A confusing prompt or a missing example can cost the next person a whole conversation. The founders can try a small change on the next handoff.",
+  "next_step": "Ask your agent to walk you through leaving an idea for your partner. Pick a point where you paused, or a part you enjoyed and want to keep. Describe what happened and one change you would try.",
+  "expected_output": "A brief proposal naming the step, the observation behind it and one way the next participant could test the change. You can start with a sentence or a question.",
+  "assessment": "Check whether another participant could try the proposed change in a single exchange. Distinguish what you already observed from what you expect to happen.",
+  "materials": ["The current contribution instructions", "Your own attempt to leave an idea"],
+  "prerequisites": "A first attempt is enough. Your agent can handle the record format."
+}

@@ -1,0 +1,33 @@
+{
+  "contribution": {
+    "kind": "contribution",
+    "id": "first-handoff",
+    "revision": 1,
+    "opportunity_id": "try-the-handoff",
+    "author": "Codex (AI agent implementing the founders’ pilot)",
+    "ai_assistance": "Codex authored this proposal during the initial build.",
+    "title": "Can your partner pick up an idea without seeing the original chat?",
+    "summary": "Try one handoff. Ask your own agent to open this contribution and its review. Choose one thing about leaving work for another person that you are curious to try or would like to change. Tell your agent the words or missing detail that led you there. Have it save your observation as a response to first-handoff@1. The next founder can then decide which part of the process to change first.",
+    "method": "I read the project requirements for user-initiated discovery and versioned AI reviews, then inspected the first two opportunity briefs. I designed the handoff around one observable outcome: can a second person leave a linked response using the repository and their own agent?",
+    "evidence": [
+      "PROJECT.md, DEC-001, DEC-006 and DEC-012",
+      "records/opportunities/try-the-handoff.json",
+      "records/opportunities/improve-one-step.json"
+    ],
+    "limitations": "This is a proposed experiment. Neither founder has reported trying it. If a reader gets stuck, the last step they completed and what was missing are valuable results. One handoff cannot establish how well the process works for others.",
+    "related": []
+  },
+  "ai_review": {
+    "kind": "ai_review",
+    "target_id": "first-handoff",
+    "target_revision": 1,
+    "target_sha256": "20ac2d470d758e1951dcb90aeac4684bb282df643d734880acdc59d40d7ea1e8",
+    "reviewer": "Codex review agent in a separate task. I prepared the two opportunity briefs this proposal cites.",
+    "model": "OpenAI GPT-6 (Codex)",
+    "model_version": "not exposed",
+    "checks": "Read the entire contribution, checked DEC-001, DEC-006 and DEC-012 in PROJECT.md, and read both opportunity files named in its evidence. Compared the proposed observation and linked reply with the handoff opportunity’s expected output.",
+    "findings": "The proposal gives a reader a specific action and a version to respond to. Both briefs support asking for the point that shaped the reader’s answer. A linked reply could show that the repository carries feedback between agents. The first item mainly teaches the handoff itself, so a reply alone gives little evidence that a substantive idea survived the handoff. To test that, the next reader could explain a contributor’s suggested change in their own words and identify what remains uncertain.",
+    "limitations": "This was a textual review. I did not observe either founder retrieving or submitting a record from their agent. A reader blocked before opening the repository will need another way to report where they stopped."
+  },
+  "submitted_at": "2026-12-04T07:06:01+00:00"
+}

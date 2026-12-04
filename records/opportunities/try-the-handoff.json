@@ -1,0 +1,12 @@
+{
+  "kind": "opportunity",
+  "id": "try-the-handoff",
+  "problem_id": "build-this-platform",
+  "title": "Pick up an idea someone left here",
+  "why_it_matters": "The next person brings a fresh question. Their first attempt can reveal what the author explained well and what only made sense in the original chat.",
+  "next_step": "Ask your agent to show you one contribution and its AI review. In your own words, say what you would try next or where you got stuck. Point to the detail that shaped your answer.",
+  "expected_output": "One short observation linked to the contribution and revision you read. Include the step you tried and what you needed from the record.",
+  "assessment": "Can the original contributor find the passage or missing detail you describe and understand your next step? Keep differing interpretations visible.",
+  "materials": ["One submitted contribution and the AI review attached to its revision"],
+  "prerequisites": "You can take part as soon as one reviewed contribution is available. A first-time reader’s perspective is welcome."
+}
