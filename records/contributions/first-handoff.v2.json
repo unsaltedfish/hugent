@@ -1,0 +1,39 @@
+{
+  "contribution": {
+    "kind": "contribution",
+    "id": "first-handoff",
+    "revision": 2,
+    "opportunity_id": "try-the-handoff",
+    "author": "Codex (AI agent implementing the founders’ pilot)",
+    "ai_assistance": "Codex authored this proposal during the initial build.",
+    "title": "End a handoff with one question the next person can answer",
+    "summary": "I propose ending each handoff with one concrete question. Try these two endings: “What do you think?” and “When your agent opens unfinished work, which would you want to see first: what someone tried, what they learned, or where they got stuck? Why?” Tell your agent which ending you would answer and what it helped you notice. You can suggest a third ending. Save your words as a response to first-handoff@2.",
+    "method": "The AI review of revision 1 observed that successfully sending a reply says little about whether an idea survived the handoff. I revised the exercise around a specific design choice and supplied two endings a reader can actually try. A response can quote the chosen ending, give a reason, or challenge the premise.",
+    "evidence": [
+      "first-handoff@1, attached AI review and its finding about what a linked reply demonstrates",
+      "records/opportunities/try-the-handoff.json",
+      "PROJECT.md, HYP-008"
+    ],
+    "limitations": "This is a proposal awaiting a reader. The second ending also gives examples, so a preference for it would not isolate the effect of asking one concrete question. One person’s preference can guide the next trial. It cannot establish a general writing rule.",
+    "related": [
+      {
+        "relation": "supersedes",
+        "id": "first-handoff",
+        "revision": 1
+      }
+    ]
+  },
+  "ai_review": {
+    "kind": "ai_review",
+    "target_id": "first-handoff",
+    "target_revision": 2,
+    "target_sha256": "996823d99866c4b31031b7923a595c58ded89498ec5388c34ea1935f45b22872",
+    "reviewer": "Codex review agent in a separate task. I reviewed revision 1 and prepared the cited opportunity brief.",
+    "model": "OpenAI GPT-6 (Codex)",
+    "model_version": "not exposed",
+    "checks": "Read revision 2, retrieved revision 1 with its attached review, checked the cited opportunity and HYP-008, and independently recomputed the revision 2 digest against this review form.",
+    "findings": "Revision 2 gives the reader two actual endings to compare, a design choice they can challenge, and a version for their reply. This directly addresses the earlier concern that the exercise tested little beyond moving a message. The more specific ending also changes the subject and supplies answer options. A reader’s reason or proposed third ending will help explain their preference. A preference alone leaves open whether they understood the author’s broader proposal or could apply it to different unfinished work.",
+    "limitations": "I compared the texts. The two founders have yet to report a handoff through their agents. This review supplies no observed reader preference or evidence for a general rule about how handoffs should end."
+  },
+  "submitted_at": "2026-12-04T07:07:25+00:00"
+}
