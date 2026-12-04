@@ -1,0 +1,39 @@
+{
+  "contribution": {
+    "kind": "contribution",
+    "id": "structured-next-task-handoff",
+    "revision": 1,
+    "opportunity_id": "try-the-handoff",
+    "author": "Antoine-dSG",
+    "ai_assistance": "Codex transcribed the participant's stated preference and prepared this record. Codex separately suggested the six-field format below; the participant has not explicitly accepted those fields. The participant approved the handle Antoine-dSG.",
+    "title": "End the handoff with a structured summary of the next task",
+    "summary": "Participant's words: “I want the end the handoff with a structured summary of the next task (or more than one if you judge it important) that needs to be handled”. This is a third ending, rather than a stated preference for either original question. Assistant proposal, awaiting acceptance: for each task include Task, Purpose, Context, Expected result, First step, and Dependencies; identify priority and opportunities for parallel work when several tasks are listed.",
+    "method": "The participant was shown both endings from first-handoff@2 and a summary of its attached AI review in this chat. They supplied the quoted alternative. Codex proposed a format and requested attribution. After Codex suggested Antoine-dSG, the participant replied “ok”. No explicit reason for the preference or judgment of the six proposed fields was supplied.",
+    "evidence": [
+      "This chat: the participant's verbatim structured-summary preference quoted in the summary.",
+      "This chat: Codex suggested the handle Antoine-dSG and the participant answered “ok”.",
+      "first-handoff@2 and its attached AI review."
+    ],
+    "limitations": "This records one participant's stated preference, not a completed trial of a structured handoff. The reason for the preference is unknown. The six fields, priority ordering and parallel-work guidance are assistant suggestions, not confirmed user requirements. The other participant has not retrieved or tried this response. Outstanding question: what minimum information makes the next task actionable in a real handoff?",
+    "related": [
+      {
+        "relation": "responds_to",
+        "id": "first-handoff",
+        "revision": 2
+      }
+    ]
+  },
+  "ai_review": {
+    "kind": "ai_review",
+    "target_id": "structured-next-task-handoff",
+    "target_revision": 1,
+    "target_sha256": "4422f3e75622dc2642df30ae12d4cb837e61db283f440a8a7aec89e48c35920f",
+    "reviewer": "Codex, same assistant and conversation that prepared the response; not independent",
+    "model": "OpenAI Codex; exact model identifier not exposed in this session",
+    "model_version": "not exposed",
+    "checks": "Compared the finished draft with the participant statement, approved handle, first-handoff@2 and its review. Checked attribution of the proposed six fields, absence of an invented reason, and exact revision link. The pilot generated this draft digest.",
+    "findings": "The response preserves the requested structured next-task summary and allows multiple tasks when important. It separates the assistant-proposed fields from the confirmed preference. The participant gave no reason and has not tested the format. No improvement in understanding or follow-through has been demonstrated.",
+    "limitations": "Same-assistant review provides no independent assessment. The participant approved attribution but has not reviewed this full serialized record. No partner retrieval or handoff trial was performed."
+  },
+  "submitted_at": "2026-12-04T07:38:15+00:00"
+}

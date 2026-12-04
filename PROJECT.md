@@ -1,7 +1,7 @@
 ---
 document_type: canonical_project_specification
 document_id: shared-problem-solving-project
-spec_revision: 5
+spec_revision: 7
 last_updated: 2026-12-04
 timezone: Asia/Shanghai
 language: en
@@ -46,6 +46,9 @@ Use separate implementation states: `not_started`, `in_progress`, `implemented`,
 - `SRC-07` records the user's request for a working database today and for refining the process by developing this project in it. The user authorized GitHub if it is the most direct route.
 - `SRC-08` records the user's request to access their existing GitHub repository named `hugent`.
 - `SRC-09` records the user's approval to publish the working pilot in a pull request against the public `unsaltedfish/hugent` repository.
+- `SRC-10`: The participant requested a structured summary of the next task, or more than one when important, as the handoff ending and approved attribution as `Antoine-dSG`. The assistant's suggested six fields remain proposed.
+
+- `SRC-11`: The user explicitly requested publishing the reviewed response and specification to GitHub.
 
 # 01. Project definition
 
@@ -104,7 +107,8 @@ Under the shared-database proposal, the common product is a collection of record
 | DEC-013 | Establish a usable shared information structure first. Hosting and storage choices are still under discussion. | SRC-03 |
 | DEC-014 | Maintain a detailed AI-oriented Markdown project specification in this workspace. | SRC-05 |
 | DEC-015 | Build a usable pilot now and use actual work on the platform to refine its contribution process. GitHub is acceptable if it provides the direct route. | SRC-07 |
-| DEC-016 | Publish the pilot for review in the existing public GitHub repository. | SRC-08, SRC-09 |
+| DEC-016 | Publish the pilot for review in the existing public GitHub repository. | SRC-08, SRC-09 | 
+| DEC-017 | End handoffs with a structured summary of the next task, or several tasks when judged important. Exact fields remain proposed. | SRC-10 |
 
 ## 02.1 Success and assessment semantics
 
@@ -134,7 +138,8 @@ Under the shared-database proposal, the common product is a collection of record
 | REQ-012 | confirmed | The initial working problem is the platform's own development. |
 | REQ-013 | confirmed | Project documentation remains synchronized with actual decisions and implementation. |
 | REQ-014 | proposed | Discovery uses compact summaries, with full briefs and evidence retrieved on demand. |
-| REQ-015 | proposed | Personalization stays primarily with the participant's agent, minimizing collection of private user history. |
+| REQ-015 | proposed | Personalization stays primarily with the participant's agent, minimizing collection of private user history. | 
+| REQ-016 | confirmed | A handoff ends with a structured summary of the next task, including several tasks when important. The exact format remains open. |
 
 # 04. Initial scope and changes to earlier plans
 
@@ -142,7 +147,7 @@ Under the shared-database proposal, the common product is a collection of record
 
 - `confirmed`: Build the shared structure, then use it with the partner to develop the platform.
 - `confirmed`: The platform-building problem should allow participation through review and new insights.
-- `implemented` under DEC-015. The first database is a Git repository of JSON records. Codex used a separate review task and submitted two versions of a proposal about how to end a handoff. Both founders' responses remain open.
+- `implemented` under DEC-015. The first database is a Git repository of JSON records. Codex used a separate review task and submitted two versions of a proposal about how to end a handoff. A response attributed to Antoine-dSG is recorded on branch `response/structured-next-task`; the partner's response and retrieval remain open.
 - `proposed` (SRC-06) — Run an entire collaboration through the founders' personal agents. This could also be the long-term product form.
 - `open`: Which AI applications the two participants will use, and which authenticated tools those applications support.
 - `proposed`: Limit the initial infrastructure to what supports one complete collaboration cycle.
@@ -303,7 +308,7 @@ capabilities:
 
 ## 10.1 Option A: GitHub-based prototype
 
-The Git-backed pilot is available on the GitHub pull request branch under DEC-015 and DEC-016. Its records and tests passed on a hosted runner. The first two-person remote exchange and permanent hosting decision remain open.
+The Git-backed pilot is merged into `main` under DEC-015 and DEC-016. Its records and tests passed on a hosted runner. The first two-person remote exchange and permanent hosting decision remain open.
 
 ```yaml
 canonical_storage_in_pilot: git_tracked_record_files
@@ -390,7 +395,7 @@ Proposed bootstrap sequence:
 7. Record where the process was confusing, enjoyable, or burdensome; use those observations to improve it.
 8. Have the other founder ask their own agent what changed, inspect the reviewed version, and choose a next step. Record any point where they needed help outside their usual agent.
 
-Steps 1, 3, 4 and 5 are complete for the pilot. The GitHub branch carries the database, and pull request validation has passed. Codex exercised the author/reviewer cycle locally. The first review found that simply sending a reply would provide little evidence of understanding. In response, `first-handoff@2` gives the reader two concrete endings to compare. Both revisions and their reviews can be retrieved. The partner's app, remote access, observations and founder-to-founder handoff remain unverified.
+Steps 1, 3, 4 and 5 are complete for the pilot. The GitHub branch carries the database, and pull request validation has passed. Codex exercised the author/reviewer cycle locally. The first review found that simply sending a reply would provide little evidence of understanding. In response, `first-handoff@2` gives the reader two concrete endings to compare. Both revisions and their reviews can be retrieved. A reviewed response on the response branch, `structured-next-task-handoff@1`, records Antoine-dSG's alternative ending. The partner's app, remote access, observations and founder-to-founder handoff remain unverified.
 
 # 12. Future problem repository and sources
 
@@ -479,7 +484,7 @@ implementation:
   agent_performed_pre_submission_review: verified
   automated_ai_review_service: not_started
   informal_human_review_capture: verified
-  actual_founder_or_partner_response: not_started
+  actual_founder_or_partner_response: published_on_response_branch
   github_pull_request_publication: verified
   github_actions_configuration: verified
   github_hosted_run: verified
@@ -494,24 +499,28 @@ configuration:
   github_repository_url: https://github.com/unsaltedfish/hugent
   github_repository_visibility: public
   pilot_pull_request: https://github.com/unsaltedfish/hugent/pull/1
-  local_git_remote: origin
+  response_publication_branch: response/structured-next-task
+  response_merge_state: pending
+  local_git_remote: not_configured_in_this_folder
   deployed_website_url: null
   permanent_storage_and_hosting: open
   partner_agent_application: open
 ```
 
-The local database contains one problem, two opportunities and one AI-authored contribution in two reviewed versions. Both bootstrap reviews were performed by a separately tasked Codex reviewer who also prepared the opportunity briefs. Human reviews and partner responses currently total zero. Test fixtures live outside the participant records.
+The response branch and local database contain one problem, two opportunities, one AI-authored contribution in two reviewed versions, and `structured-next-task-handoff@1`, a participant response attributed to Antoine-dSG with a disclosed same-assistant AI review. Both bootstrap reviews were performed by a separately tasked Codex reviewer who also prepared the opportunity briefs. Separate human-review records and partner responses currently total zero. The participant response is a contribution, not a human-review record. Test fixtures live outside the participant records.
 
 Four local regression tests covered discovery, exact-version lookup, linked responses, separate human reviews, revised work, stale review rejection and comparison against Git history. In a separate trial with two disposable checkouts and a local Git remote, the writer submitted revision 2, committed and pushed it. The reader pulled it, retrieved the previous version and recovered its successor link and the exact new review. The GitHub workflow is configured for pull requests and pushes to main. The partner has yet to try the workflow.
 
 The pilot was published in pull request #1, based on the repository's original `main` commit `7b47feb`. Its first commit matched the locally validated file tree. The hosted workflow passed record and history validation and all four regression tests. [Initial validation run](https://github.com/unsaltedfish/hugent/actions/runs/47288172272)
 
+Response state: the participant requested a structured next-task summary. Task, Purpose, Context, Expected result, First step and Dependencies, plus prioritization and parallel-work guidance, are assistant proposals awaiting acceptance. The participant's reason is unknown. The response passed `python3 pilot.py check`; no partner retrieval or usability trial was performed. The user authorized GitHub publication; this response and specification are published on branch `response/structured-next-task` for pull-request review. The response is not yet merged into `main`. Hosted checks for this response are not recorded as verified. The pilot PR #1 itself is now merged, verified by a GitHub read in this chat.
+
 # 16. Next actions
 
-1. A founder can start immediately in this checkout. Read `first-handoff@2` with their own agent, compare the two endings, and save one actual observation as a reviewed response linked to that exact version.
-2. Review the pilot pull request and its GitHub Actions result. Participants can use the pull request branch for the first exchange while review is in progress.
-3. Have the other founder retrieve the linked response through their own agent. Capture the first thing that helped or got in the way. Use that observation to decide on one change for the next exchange.
-4. Record any new product decisions in this specification and keep the underlying contribution, review and dissenting evidence retrievable.
+1. Review and merge the response pull request after its checks pass.
+2. Have the other participant retrieve the response against `first-handoff@2`.
+3. Try a structured next-task summary in a real exchange and identify the minimum information needed to act. The six-field format remains proposed.
+4. Preserve observations, limitations, and new decisions in the shared records and specification.
 
 # 17. Technical references
 
@@ -533,3 +542,6 @@ These references supported the architectural discussion and were consulted on 20
 | 3 | 2026-12-04 | Built and tested the Git-backed record database. Seeded the platform-building problem, two opportunities and an AI-authored handoff revised after critique. Added participant instructions and a GitHub validation workflow. Publication and the first human round remain pending. |
 | 4 | 2026-12-04 | Linked the local checkout to the existing public `unsaltedfish/hugent` repository and verified read access to its initial commit. |
 | 5 | 2026-12-04 | Published the pilot in pull request #1, preserved the original repository history and verified the record checks and regression tests on GitHub Actions. |
+| 6 | 2026-12-04 | Recorded Antoine-dSG's structured next-task handoff preference and local reviewed response; kept the exact format proposed, updated next actions and local counts, and noted the pilot PR merge. Response publication and partner trial remain pending. |
+
+| 7 | 2026-12-04 | Published the reviewed response and specification on `response/structured-next-task` at the user's request. Response merge, hosted-check verification and partner trial remain pending. Clarified that the local folder is a file snapshot without a Git remote. |
