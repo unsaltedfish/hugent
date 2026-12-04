@@ -1,7 +1,7 @@
 ---
 document_type: canonical_project_specification
 document_id: shared-problem-solving-project
-spec_revision: 5
+spec_revision: 8
 last_updated: 2026-12-04
 timezone: Asia/Shanghai
 language: en
@@ -46,6 +46,7 @@ Use separate implementation states: `not_started`, `in_progress`, `implemented`,
 - `SRC-07` records the user's request for a working database today and for refining the process by developing this project in it. The user authorized GitHub if it is the most direct route.
 - `SRC-08` records the user's request to access their existing GitHub repository named `hugent`.
 - `SRC-09` records the user's approval to publish the working pilot in a pull request against the public `unsaltedfish/hugent` repository.
+- `SRC-12` records the initiator's request to add “Do I need to manually publish it?” to the shared problem. The parallel response in pull request #2 uses SRC-10 and SRC-11.
 
 # 01. Project definition
 
@@ -142,7 +143,7 @@ Under the shared-database proposal, the common product is a collection of record
 
 - `confirmed`: Build the shared structure, then use it with the partner to develop the platform.
 - `confirmed`: The platform-building problem should allow participation through review and new insights.
-- `implemented` under DEC-015. The first database is a Git repository of JSON records. Codex used a separate review task and submitted two versions of a proposal about how to end a handoff. Both founders' responses remain open.
+- `implemented` under DEC-015. The first database is a Git repository of JSON records. It contains a reviewed handoff proposal and the initiator's question about publishing from a personal agent. Antoine-dSG published a separate response to the handoff in pull request #2.
 - `proposed` (SRC-06) — Run an entire collaboration through the founders' personal agents. This could also be the long-term product form.
 - `open`: Which AI applications the two participants will use, and which authenticated tools those applications support.
 - `proposed`: Limit the initial infrastructure to what supports one complete collaboration cycle.
@@ -303,7 +304,7 @@ capabilities:
 
 ## 10.1 Option A: GitHub-based prototype
 
-The Git-backed pilot is available on the GitHub pull request branch under DEC-015 and DEC-016. Its records and tests passed on a hosted runner. The first two-person remote exchange and permanent hosting decision remain open.
+The Git-backed pilot is available on the shared main branch under DEC-015 and DEC-016. Its records and tests passed on a hosted runner. The first two-person remote exchange and permanent hosting decision remain open.
 
 ```yaml
 canonical_storage_in_pilot: git_tracked_record_files
@@ -390,7 +391,7 @@ Proposed bootstrap sequence:
 7. Record where the process was confusing, enjoyable, or burdensome; use those observations to improve it.
 8. Have the other founder ask their own agent what changed, inspect the reviewed version, and choose a next step. Record any point where they needed help outside their usual agent.
 
-Steps 1, 3, 4 and 5 are complete for the pilot. The GitHub branch carries the database, and pull request validation has passed. Codex exercised the author/reviewer cycle locally. The first review found that simply sending a reply would provide little evidence of understanding. In response, `first-handoff@2` gives the reader two concrete endings to compare. Both revisions and their reviews can be retrieved. The partner's app, remote access, observations and founder-to-founder handoff remain unverified.
+Steps 1, 3, 4 and 5 are complete for the pilot. The GitHub branch carries the database, and pull request validation has passed. Codex exercised the author/reviewer cycle locally. The first review found that simply sending a reply would provide little evidence of understanding. In response, `first-handoff@2` gives the reader two concrete endings to compare. Both revisions and their reviews can be retrieved. Antoine-dSG subsequently published a response in pull request #2. A subsequent handoff between participants remains unverified.
 
 # 12. Future problem repository and sources
 
@@ -455,6 +456,7 @@ These are questions for validation, not established failures:
 | OPEN-015 | later | How does the platform address spam, duplicate AI output, coordinated reactions, and misleading evidence? | Participation model and observed behavior |
 | OPEN-016 | later | What is the funding or business model? | Validated usage and operating costs |
 | OPEN-017 | immediate | Should the first pilot test whether both founders can complete the full cycle entirely through their own agents? | DEC-001, DEC-012, SRC-06 |
+| OPEN-018 | next | “Do I need to manually publish it?” Can a participant tell when an idea from their chat will become visible to another person and who publishes it? | SRC-12, improve-one-step, manual-publication@1 |
 
 Continue the Grill Me approach when discussing product choices: make recommendations explicit, ask questions whose prerequisites are settled, and update decisions from the user's answers. Do not ask the user to restate facts already available here or discoverable from the workspace. Directly requested work, such as maintaining this specification, should proceed without an unnecessary interview gate.
 
@@ -479,7 +481,8 @@ implementation:
   agent_performed_pre_submission_review: verified
   automated_ai_review_service: not_started
   informal_human_review_capture: verified
-  actual_founder_or_partner_response: not_started
+  initiator_contribution: verified
+  participant_response_publication: verified
   github_pull_request_publication: verified
   github_actions_configuration: verified
   github_hosted_run: verified
@@ -489,6 +492,7 @@ implementation:
 configuration:
   pilot_database: git_tracked_json_files
   publication_branch: pilot/first-handoff
+  shared_branch: main
   intended_remote_host: GitHub
   requested_repository_name: hugent
   github_repository_url: https://github.com/unsaltedfish/hugent
@@ -500,16 +504,16 @@ configuration:
   partner_agent_application: open
 ```
 
-The local database contains one problem, two opportunities and one AI-authored contribution in two reviewed versions. Both bootstrap reviews were performed by a separately tasked Codex reviewer who also prepared the opportunity briefs. Human reviews and partner responses currently total zero. Test fixtures live outside the participant records.
+This revision contains one problem, two opportunities and two contributions. The AI-authored handoff has two reviewed versions. The initiator's question, `manual-publication@1`, is listed on the problem under open questions and belongs to `improve-one-step`. Antoine-dSG has also published a separate contribution about ending handoffs with a summary of the next task. [Antoine's response](https://github.com/unsaltedfish/hugent/pull/2)
 
-Four local regression tests covered discovery, exact-version lookup, linked responses, separate human reviews, revised work, stale review rejection and comparison against Git history. In a separate trial with two disposable checkouts and a local Git remote, the writer submitted revision 2, committed and pushed it. The reader pulled it, retrieved the previous version and recovered its successor link and the exact new review. The GitHub workflow is configured for pull requests and pushes to main. The partner has yet to try the workflow.
+Four local regression tests covered discovery, exact-version lookup, linked responses, separate human reviews, revised work, stale review rejection and comparison against Git history. In a separate trial with two disposable checkouts and a local Git remote, the writer submitted revision 2, committed and pushed it. The reader pulled it, retrieved the previous version and recovered its successor link and the exact new review. The GitHub workflow is configured for pull requests and pushes to main. Antoine-dSG published a response to the handoff in a separate pull request.
 
 The pilot was published in pull request #1, based on the repository's original `main` commit `7b47feb`. Its first commit matched the locally validated file tree. The hosted workflow passed record and history validation and all four regression tests. [Initial validation run](https://github.com/unsaltedfish/hugent/actions/runs/47288172272)
 
 # 16. Next actions
 
-1. A founder can start immediately in this checkout. Read `first-handoff@2` with their own agent, compare the two endings, and save one actual observation as a reviewed response linked to that exact version.
-2. Review the pilot pull request and its GitHub Actions result. Participants can use the pull request branch for the first exchange while review is in progress.
+1. A participant can start from `main`. The original pilot pull request has merged. Read `first-handoff@2` to try the two handoff endings or `manual-publication@1` to discuss the publishing step.
+2. Save a response under the relevant opportunity, linked to the version read, and publish it for the other participant.
 3. Have the other founder retrieve the linked response through their own agent. Capture the first thing that helped or got in the way. Use that observation to decide on one change for the next exchange.
 4. Record any new product decisions in this specification and keep the underlying contribution, review and dissenting evidence retrievable.
 
@@ -533,3 +537,5 @@ These references supported the architectural discussion and were consulted on 20
 | 3 | 2026-12-04 | Built and tested the Git-backed record database. Seeded the platform-building problem, two opportunities and an AI-authored handoff revised after critique. Added participant instructions and a GitHub validation workflow. Publication and the first human round remain pending. |
 | 4 | 2026-12-04 | Linked the local checkout to the existing public `unsaltedfish/hugent` repository and verified read access to its initial commit. |
 | 5 | 2026-12-04 | Published the pilot in pull request #1, preserved the original repository history and verified the record checks and regression tests on GitHub Actions. |
+| 6–7 | 2026-12-04 | Revisions prepared on the parallel participant response branch in pull request #2. |
+| 8 | 2026-12-04 | Added the initiator's first question to the platform-building problem and linked its reviewed contribution under `improve-one-step`. |

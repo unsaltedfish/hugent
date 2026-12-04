@@ -1,0 +1,31 @@
+{
+  "contribution": {
+    "kind": "contribution",
+    "id": "manual-publication",
+    "revision": 1,
+    "opportunity_id": "improve-one-step",
+    "author": "unsaltedfish",
+    "ai_assistance": "Codex recorded the initiator’s question verbatim and added context.",
+    "title": "Do I need to manually publish it?",
+    "summary": "The initiator is asking how an idea discussed with a personal agent becomes visible to another participant. Who takes the step of publishing it to Hugent?",
+    "method": "The project initiator raised this question while trying the collaboration workflow and asked to add it to the shared problem.",
+    "evidence": [
+      "The initiator supplied the wording in the title for publication."
+    ],
+    "limitations": "This captures one participant’s question. How another participant experiences this step is still open.",
+    "related": []
+  },
+  "ai_review": {
+    "kind": "ai_review",
+    "target_id": "manual-publication",
+    "target_revision": 1,
+    "target_sha256": "5d4fd7c25b5a9c3ca6a3e05d56727cd5a3075c7d667f21d3c86cbaa1d7e0fe1b",
+    "reviewer": "Codex in a separate review task",
+    "model": "OpenAI GPT-6 (Codex)",
+    "model_version": "not exposed",
+    "checks": "Compared the title with the initiator’s request and the summary with the preceding question about sharing agent conversations. Read the README instructions for local submission and GitHub publication. Verified the review digest.",
+    "findings": "The title reproduces the question exactly. The summary clarifies what “it” refers to. A reply can distinguish the participant’s decision to share from the Git operations an authorized agent can perform.",
+    "limitations": "This review checked the wording and the documented workflow. The evidence concerns one participant and does not show how another participant would interpret the publishing step."
+  },
+  "submitted_at": "2026-12-04T07:42:02+00:00"
+}
