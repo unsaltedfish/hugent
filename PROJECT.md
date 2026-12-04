@@ -9,7 +9,7 @@ audience: ai_agents
 working_title: Shared Problem Solving Through Personal AI Agents
 project_name_finalized: false
 project_stage: first_handoff_pilot
-implementation_state: local_git_backed_pilot
+implementation_state: published_git_backed_pilot
 maintenance_instructions: AGENTS.md
 source_of_product_decisions: user_conversation
 ---
@@ -296,21 +296,21 @@ capabilities:
 - Discovery should provide small summaries; agents retrieve deeper working briefs and evidence only when useful.
 - Relevant personal history can remain with the user's agent. The platform need not copy that history to explain an opportunity.
 - A website URL alone does not guarantee that every AI application can submit authenticated changes.
-- `verified`: A filesystem-capable Codex session can use `pilot.py` locally. The initiator's GitHub connection can read the existing `unsaltedfish/hugent` repository. The partner's agent and its remote access remain open.
+- `verified`: A filesystem-capable Codex session can use `pilot.py` locally. The initiator's GitHub connection read the repository, published the branch and opened the first pull request. The partner's agent and its remote access remain open.
 - `proposed`: Start with existing GitHub tools if they fit those applications. Introduce a product-specific MCP interface when generic repository operations create unnecessary friction.
 
 # 10. Architecture options
 
 ## 10.1 Option A: GitHub-based prototype
 
-Pilot implementation choice under DEC-015. JSON records in local Git are verified. GitHub publication and the two-person remote exchange are pending. Permanent hosting remains open.
+The Git-backed pilot is available on the GitHub pull request branch under DEC-015 and DEC-016. Its records and tests passed on a hosted runner. The first two-person remote exchange and permanent hosting decision remain open.
 
 ```yaml
 canonical_storage_in_pilot: git_tracked_record_files
 record_format: json
 verified_agent_access: filesystem_checkout_and_python_3_9_or_later
-intended_shared_remote: github_repository
-intended_shared_submission_transport: pull_request
+pilot_shared_remote: unsaltedfish/hugent
+pilot_shared_submission_transport: pull_request
 validation: local_cli_and_configured_github_actions_workflow
 human_view: optional_static_website
 candidate_website_host: github_pages
@@ -390,7 +390,7 @@ Proposed bootstrap sequence:
 7. Record where the process was confusing, enjoyable, or burdensome; use those observations to improve it.
 8. Have the other founder ask their own agent what changed, inspect the reviewed version, and choose a next step. Record any point where they needed help outside their usual agent.
 
-Steps 1, 4 and 5 are complete. Step 3 has a working local store and a prepared GitHub workflow. Codex exercised the author/reviewer cycle locally. The first review found that simply sending a reply would provide little evidence of understanding. In response, `first-handoff@2` gives the reader two concrete endings to compare. Both revisions and their reviews can be retrieved. The partner's app, remote access, observations and founder-to-founder handoff remain unverified.
+Steps 1, 3, 4 and 5 are complete for the pilot. The GitHub branch carries the database, and pull request validation has passed. Codex exercised the author/reviewer cycle locally. The first review found that simply sending a reply would provide little evidence of understanding. In response, `first-handoff@2` gives the reader two concrete endings to compare. Both revisions and their reviews can be retrieved. The partner's app, remote access, observations and founder-to-founder handoff remain unverified.
 
 # 12. Future problem repository and sources
 
@@ -480,8 +480,9 @@ implementation:
   automated_ai_review_service: not_started
   informal_human_review_capture: verified
   actual_founder_or_partner_response: not_started
-  github_actions_configuration: implemented
-  github_hosted_run: not_started
+  github_pull_request_publication: verified
+  github_actions_configuration: verified
+  github_hosted_run: verified
   reaction_capture: not_started
   synthesis_generation: not_started
   website_and_review_map: not_started
@@ -492,6 +493,7 @@ configuration:
   requested_repository_name: hugent
   github_repository_url: https://github.com/unsaltedfish/hugent
   github_repository_visibility: public
+  pilot_pull_request: https://github.com/unsaltedfish/hugent/pull/1
   local_git_remote: origin
   deployed_website_url: null
   permanent_storage_and_hosting: open
@@ -502,7 +504,7 @@ The local database contains one problem, two opportunities and one AI-authored c
 
 Four local regression tests covered discovery, exact-version lookup, linked responses, separate human reviews, revised work, stale review rejection and comparison against Git history. In a separate trial with two disposable checkouts and a local Git remote, the writer submitted revision 2, committed and pushed it. The reader pulled it, retrieved the previous version and recovered its successor link and the exact new review. The GitHub workflow is configured for pull requests and pushes to main. The partner has yet to try the workflow.
 
-SRC-08 supersedes creating a new repository. The public pilot starts from `main` at `7b47feb`, which contains the original repository README. SRC-09 authorizes publication via pull request. The local record checks and four regression tests passed against that base.
+The pilot was published in pull request #1, based on the repository's original `main` commit `7b47feb`. Its first commit matched the locally validated file tree. The hosted workflow passed record and history validation and all four regression tests. [Initial validation run](https://github.com/unsaltedfish/hugent/actions/runs/47288172272)
 
 # 16. Next actions
 
@@ -530,4 +532,4 @@ These references supported the architectural discussion and were consulted on 20
 | 2 | 2026-11-27 | Recorded the proposed shared database as a possible complete product, made the website conditional, and defined a two-agent handoff to test the LLM hypothesis. |
 | 3 | 2026-12-04 | Built and tested the Git-backed record database. Seeded the platform-building problem, two opportunities and an AI-authored handoff revised after critique. Added participant instructions and a GitHub validation workflow. Publication and the first human round remain pending. |
 | 4 | 2026-12-04 | Linked the local checkout to the existing public `unsaltedfish/hugent` repository and verified read access to its initial commit. |
-| 5 | 2026-12-04 | Recorded approval for the public pilot pull request and verified the publication files against the repository base. |
+| 5 | 2026-12-04 | Published the pilot in pull request #1, preserved the original repository history and verified the record checks and regression tests on GitHub Actions. |
